@@ -20,7 +20,7 @@ on:
 jobs:
   run-publish-release-target:
     name: Publish release target ${{ github.head_ref }}
-    uses: smdn/workflows-dotnet/.github/workflows/publish-release-target.yml@7df62165414d80dc8d58a798c2afbfacb2dd08f1 # release-target/v1.18.0
+    uses: smdn/workflows-dotnet/.github/workflows/publish-release-target.yml@5a16cc200e4c96d19996bf6fb47c3739ac6413de # release-target/v1.19.0
     permissions:
       actions: read
       contents: write
@@ -36,7 +36,6 @@ jobs:
       pr_number_request_for_release: ${{ fromJson(github.event.pull_request.number || inputs.pr_number_request_for_release) }}
       pr_label_request_for_release:  "release-target"
       workflow_runs_on:              "ubuntu-26.04"
-      dotnet_sdk_version:            "10.0.100"
     secrets:
       token_repo:                 ${{ secrets.GITHUB_TOKEN }}
       token_new_release:          ${{ secrets.PUBLISH_NEW_RELEASE }}
